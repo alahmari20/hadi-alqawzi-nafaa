@@ -215,7 +215,7 @@ h2.sec{font-size:1.05rem;color:var(--brand);margin:20px 4px 8px}
    ملكية: هادي بن جابر القوزي — جميع الحقوق محفوظة
    البيانات تُحفظ على الجهاز فقط (IndexedDB) ولا تُرسل لأي خادم.
    ===================================================================== */
-const APP_VER = '1.2.0';
+const APP_VER = '1.2.1';
 const OWNER = 'هادي بن جابر القوزي';
 const PIN_LEN = 4;
 const KDF_ITER = 150000;
@@ -1212,7 +1212,17 @@ document.addEventListener('visibilitychange', () => {
   } catch (e) {
     app.innerHTML = `<div class="lock"><h1 class="ltitle">سجل النفعه</h1><div class="lcard"><div class="lmsg bad">هذا المتصفح لا يدعم الحفظ الآمن. افتح التطبيق من Safari أو Chrome عبر الرابط الآمن (https).</div></div></div>`;
   }
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // عند نزول إصدار جديد: يُعاد تحميل التطبيق مرة واحدة ليظهر التحديث فوراً (وينتظر إن كانت نافذة تعديل مفتوحة)
+    const hadCtl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadCtl || reloaded) return; reloaded = true;
+      const go = () => { if ($('.mwrap')) return setTimeout(go, 3000); location.reload(); }; go();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { }); });
+    }).catch(() => { });
+  }
 })();
 // للاختبار فقط
 window.NAFAA = { get S() { return S; }, readXlsx, handleImportFile, restoreFromFile, analyzeImport, xlsxBlob, norm };
