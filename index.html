@@ -215,7 +215,7 @@ h2.sec{font-size:1.05rem;color:var(--brand);margin:20px 4px 8px}
    ملكية: هادي بن جابر القوزي — جميع الحقوق محفوظة
    البيانات تُحفظ على الجهاز فقط (IndexedDB) ولا تُرسل لأي خادم.
    ===================================================================== */
-const APP_VER = '1.0.0';
+const APP_VER = '1.2.0';
 const OWNER = 'هادي بن جابر القوزي';
 const PIN_LEN = 4;
 const KDF_ITER = 150000;
@@ -649,6 +649,7 @@ function renderList() {
 /* ---------------- البيانات: Excel والنسخ الاحتياطي والأمان ---------------- */
 async function renderData() {
   const snap = await DB.get('snap');
+  const recEmail = (await DB.get('rec')) ? (await DB.get('recEmail')) || '' : '';
   let persisted = null; try { persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { }
   const lb = S.meta.lastBackup;
   app.innerHTML = shell(`
@@ -670,8 +671,10 @@ async function renderData() {
     </div>
     ${snap ? `<div class="card"><h2>↶ إلغاء آخر عملية</h2><p>يمكن إرجاع البيانات كما كانت قبل: <b>${esc(snap.label)}</b> (${dGreg(snap.at)}).</p><button class="btn" onclick="revertSnap()">↶ إرجاع البيانات لما قبل هذه العملية</button></div>` : ''}
     <div class="card"><h2>🔒 الأمان والخصوصية</h2>
-      <p>جميع البيانات محفوظة داخل هذا الجوال فقط ولا تُرسل إلى أي جهة. يُقفل التطبيق تلقائياً عند الخروج منه لأكثر من دقيقتين.</p>
+      <p>جميع البيانات محفوظة داخل هذا الجوال فقط ولا تُرسل إلى أي جهة. يُطلب رمز الدخول مرة واحدة على هذا الجوال، وإذا ضغطت «🔒 قفل» يُطلب مرة أخرى عند الفتح التالي.</p>
       <div style="font-size:.9rem">الحفظ الدائم على الجهاز: ${persisted === true ? '<span class="ok">✓ مفعّل</span>' : persisted === false ? 'مفعّل بشكل عادي — يُنصح بإضافة التطبيق للشاشة الرئيسية وحفظ نسخة احتياطية دورية' : 'غير معروف'}</div>
+      <div style="font-size:.9rem;margin-top:6px">استعادة الرمز عبر البريد: ${recEmail ? `<span class="ok">✓ مفعّلة</span> — <span dir="ltr">${esc(recEmail)}</span>` : '<b>غير مفعّلة</b> — فعّلها حتى لا تفقد بياناتك إذا نسيت الرمز'}</div>
+      <button class="btn" onclick="setupRecovery()">📧 ${recEmail ? 'إرسال كود استعادة جديد إلى بريدي' : 'تفعيل استعادة الرمز عبر البريد'}</button>
       <button class="btn" onclick="changePin()">🔑 تغيير رمز الدخول</button>
     </div>
     <div class="card" style="text-align:center"><p style="margin:0">سجل النفعه — الإصدار ${APP_VER}<br>${fmt(S.persons.length)} شخص · ${fmt(S.contribs.length)} مساهمة</p></div>
@@ -1064,8 +1067,6 @@ async function changePin() {
   const cur = await askPinModal('تغيير رمز الدخول', 'أدخل الرمز الحالي:'); if (!cur) return;
   if (!(await verifyPin(cur))) { await alertBox('رمز غير صحيح', 'الرمز الحالي غير صحيح.'); return; }
   const n1 = await askPinModal('الرمز الجديد', `أدخل رمزاً جديداً من ${PIN_LEN} أرقام:`); if (!n1) return;
-  const n2 = await askPinModal('تأكيد الرمز الجديد', 'أعد إدخال الرمز الجديد:'); if (!n2) return;
-  if (n1 !== n2) { await alertBox('غير متطابق', 'الرمزان غير متطابقين. لم يتغير شيء.'); return; }
   await setPin(n1); PIN = n1; await DB.set('auto', n1); toast('✓ تم تغيير الرمز');
   await alertBox('تم تغيير الرمز', 'يُنصح بحفظ نسخة احتياطية جديدة الآن، لأن النسخ السابقة تُفتح بالرمز القديم.');
 }
@@ -1095,11 +1096,9 @@ async function renderLock() {
   const submit = async () => {
     busy = true;
     if (setup) {
-      if (!first) { first = entered; entered = ''; paint(); msg.classList.remove('bad'); msg.textContent = 'أعد إدخال الرمز للتأكيد'; busy = false; return; }
-      if (entered !== first) { first = null; bad('الرمزان غير متطابقين — أنشئ الرمز من جديد'); busy = false; return; }
       msg.innerHTML = '<span class="spin"></span>'; await setPin(entered); PIN = entered; await DB.set('auto', entered);
       S = (await DB.get('state')) || newState(); await DB.set('state', S); await askPersist();
-      busy = false; location.hash = '#/'; route(); return;
+      busy = false; location.hash = '#/'; route(); offerRecovery(); return;
     }
     const w = lockedFor(); if (w) { bad(`محاولات كثيرة — انتظر ${Math.ceil(w / 1000)} ثانية`); busy = false; return; }
     msg.classList.remove('bad'); msg.innerHTML = '<span class="spin"></span>';
@@ -1107,7 +1106,7 @@ async function renderLock() {
       localStorage.removeItem('nafaa_fails'); PIN = entered; await DB.set('auto', entered);
       S = (await DB.get('state')) || newState();
       for (const p of S.persons) if (!p.n) p.n = norm(p.name);
-      askPersist(); busy = false; route(); return;
+      askPersist(); busy = false; route(); offerRecovery(); return;
     }
     const fails = (+localStorage.getItem('nafaa_fails') || 0) + 1; localStorage.setItem('nafaa_fails', fails);
     if (fails >= 5) { localStorage.setItem('nafaa_lock_until', Date.now() + 30000); localStorage.setItem('nafaa_fails', 0); bad('رمز غير صحيح — انتظر 30 ثانية'); }
@@ -1125,8 +1124,13 @@ async function renderLock() {
   document.onkeydown = e => { if (PIN) return; if (/^[0-9٠-٩]$/.test(e.key)) press(toLatinDigits(e.key)); else if (e.key === 'Backspace') press('del'); };
 }
 async function forgotPin() {
-  const ch = await choiceBox('نسيت رمز الدخول؟', `لحماية بياناتك لا يمكن تجاوز الرمز.<br>الحل الوحيد: <b>مسح بيانات التطبيق من هذا الجوال</b> ثم إنشاء رمز جديد، وبعدها استيراد آخر ملف Excel صدّرته (أو استعادة نسخة احتياطية إذا تذكرت رمزها).`,
-    [{ label: 'مسح البيانات والبدء من جديد', cls: 'danger', value: 'wipe' }, { label: 'إلغاء — سأحاول تذكر الرمز', cls: 'ghost', value: null }]);
+  const hasRec = !!(await DB.get('rec'));
+  const ch = await choiceBox('نسيت رمز الدخول؟', hasRec
+      ? `افتح بريدك وابحث عن رسالة <b>«كود استعادة رمز سجل النفعه»</b>، ثم اضغط الزر الأول واكتب الكود لتضع رمزاً جديداً — <b>دون أن تفقد أي بيانات</b>.`
+      : `لم تُفعَّل استعادة الرمز عبر البريد على هذا الجوال، فلحماية بياناتك لا يمكن تجاوز الرمز.<br>الحل الوحيد: <b>مسح بيانات التطبيق من هذا الجوال</b> ثم إنشاء رمز جديد، وبعدها استيراد آخر ملف Excel صدّرته (أو استعادة نسخة احتياطية إذا تذكرت رمزها).`,
+    [...(hasRec ? [{ label: '🔑 لديّ كود الاستعادة من البريد', cls: 'primary', value: 'code' }] : []),
+     { label: 'مسح البيانات والبدء من جديد', cls: 'danger', value: 'wipe' }, { label: 'إلغاء — سأحاول تذكر الرمز', cls: 'ghost', value: null }]);
+  if (ch === 'code') { recoverWithCode(); return; }
   if (ch !== 'wipe') return;
   const sure = await new Promise(res => openModal(`<h3>تأكيد المسح النهائي</h3><div class="mmsg" style="font-size:1rem">سيُحذف كل ما في التطبيق على هذا الجوال ولا يمكن التراجع. للتأكيد اكتب كلمة <b>مسح</b>:</div>
       <div class="field"><input id="wz" autocomplete="off" autofocus></div>
@@ -1135,6 +1139,58 @@ async function forgotPin() {
   if (!sure) return;
   await DB.clear(); localStorage.removeItem('nafaa_fails'); localStorage.removeItem('nafaa_lock_until');
   PIN = null; S = null; renderLock();
+}
+/* ---------- استعادة الرمز عبر البريد: كود يُرسل من تطبيق البريد في الجوال ويُحفظ هنا مشفَّراً (hash) فقط ---------- */
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+async function offerRecovery() { // يُعرض مرة واحدة فقط إذا لم تُفعَّل الاستعادة
+  if ((await DB.get('rec')) || (await DB.get('recAsked'))) return;
+  await DB.set('recAsked', Date.now());
+  setTimeout(() => setupRecovery(true), 500);
+}
+async function setupRecovery(first) {
+  const saved = (await DB.get('recEmail')) || '';
+  const had = !!(await DB.get('rec'));
+  const email = await new Promise(res => openModal(`<h3>📧 استعادة الرمز إذا نسيته</h3>
+      <div class="mmsg" style="font-size:1rem">اكتب بريدك الإلكتروني، فيُفتح تطبيق البريد برسالة فيها <b>كود الاستعادة</b> — اضغط «إرسال» واحتفظ بالرسالة.<br>إذا نسيت رمز الدخول: «نسيت الرمز؟» ← اكتب الكود ← ضع رمزاً جديداً، <b>وتبقى بياناتك كما هي</b>.${had ? '<br><small>إرسال كود جديد يُلغي الكود السابق.</small>' : ''}</div>
+      <div class="field"><input id="re" type="email" dir="ltr" autocomplete="email" value="${esc(saved)}" placeholder="name@example.com" style="text-align:center"></div>
+      <div class="mact"><button class="btn big primary" id="rok">إرسال الكود إلى بريدي</button><button class="btn big ghost" id="rcl">${first ? 'لاحقاً' : 'إلغاء'}</button></div>`,
+    (m, close) => {
+      const inp = $('#re', m);
+      $('#rok', m).onclick = () => { const v = inp.value.trim(); if (!EMAIL_RE.test(v)) { inp.style.borderColor = '#c0392b'; inp.focus(); return; } close(); res(v); };
+      $('#rcl', m).onclick = () => { close(); res(null); };
+    }, () => res(null)));
+  if (!email) return;
+  const d = crypto.getRandomValues(new Uint32Array(2));
+  const code = String(d[0] % 10000).padStart(4, '0') + '-' + String(d[1] % 10000).padStart(4, '0');
+  const salt = rand(16);
+  await DB.set('rec', { salt: b64e(salt), iter: KDF_ITER, hash: await pinHash('rec|' + code.replace(/\D/g, ''), salt, KDF_ITER), at: Date.now() });
+  await DB.set('recEmail', email);
+  const link = location.origin + location.pathname;
+  const body = `كود استعادة رمز الدخول لتطبيق سجل النفعه (${OWNER}):\n\n${code}\n\nإذا نسيت رمز الدخول: افتح التطبيق ← «نسيت الرمز؟» ← «لديّ كود الاستعادة من البريد» ← اكتب هذا الكود ثم ضع رمزاً جديداً.\nاحتفظ بهذه الرسالة ولا تشاركها مع أحد.\n\nرابط التطبيق: ${link}`;
+  location.href = `mailto:${email}?subject=${encodeURIComponent('كود استعادة رمز سجل النفعه')}&body=${encodeURIComponent(body)}`;
+  await alertBox('اضغط «إرسال» في البريد', `فُتح تطبيق البريد برسالة إلى <b dir="ltr">${esc(email)}</b> — اضغط «إرسال».<br><br>واكتب الكود احتياطاً في مكان آمن:<div dir="ltr" style="font-size:1.9rem;font-weight:800;letter-spacing:3px;margin-top:8px">${code}</div>`);
+  if (location.hash.startsWith('#/data')) route();
+}
+async function recoverWithCode() {
+  const rec = await DB.get('rec'); if (!rec) return;
+  const w = Math.max(0, (+localStorage.getItem('nafaa_lock_until') || 0) - Date.now());
+  if (w) { await alertBox('انتظر قليلاً', `محاولات كثيرة — انتظر ${Math.ceil(w / 1000)} ثانية ثم حاول.`); return; }
+  const v = await new Promise(res => openModal(`<h3>🔑 كود الاستعادة</h3>
+      <div class="mmsg" style="font-size:1rem">اكتب الكود المكوّن من 8 أرقام الموجود في رسالة البريد:</div>
+      <div class="field"><input id="rc" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="0000-0000" style="text-align:center;letter-spacing:4px;font-size:1.5rem" autofocus></div>
+      <div class="mact"><button class="btn big primary" id="rok">تحقق</button><button class="btn big ghost" id="rcl">إلغاء</button></div>`,
+    (m, close) => { $('#rok', m).onclick = () => { const x = toLatinDigits($('#rc', m).value).replace(/\D/g, ''); close(); res(x); }; $('#rcl', m).onclick = () => { close(); res(null); }; }, () => res(null)));
+  if (!v) return;
+  const ok = v.length === 8 && (await pinHash('rec|' + v, b64d(rec.salt), rec.iter)) === rec.hash;
+  if (!ok) {
+    const fails = (+localStorage.getItem('nafaa_fails') || 0) + 1; localStorage.setItem('nafaa_fails', fails);
+    if (fails >= 5) { localStorage.setItem('nafaa_lock_until', Date.now() + 30000); localStorage.setItem('nafaa_fails', 0); }
+    await alertBox('كود غير صحيح', 'تأكد من الكود في آخر رسالة استعادة وصلتك، وحاول مرة أخرى.'); return;
+  }
+  localStorage.removeItem('nafaa_fails');
+  await DB.set('sec', null); await DB.set('auto', null); await DB.set('rec', null); await DB.set('recAsked', null);
+  await alertBox('تم التحقق ✓', 'أنشئ الآن رمز دخول جديداً — بياناتك محفوظة كما هي.<br><small>بعدها سيُطلب منك إرسال كود استعادة جديد إلى بريدك. النسخ الاحتياطية القديمة تُفتح بالرمز الذي حُفظت به.</small>');
+  renderLock();
 }
 function lockNow() { DB.set('auto', null); PIN = null; S = null; importData = null; lastQ = ''; $$('.mwrap,.toast').forEach(m => m.remove()); document.body.classList.remove('mopen'); renderLock(); }
 document.addEventListener('visibilitychange', () => {
