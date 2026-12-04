@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5B2333">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سجل النفعه">
+<meta name="application-name" content="سجل النفعه">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>سجل النفعه – هادي بن جابر القوزي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#F6EFE3;--card:#FFFCF6;--ink:#2A1C14;--muted:#73604E;--line:#E3D4BE;
+  --brand:#5B2333;--brand2:#7A3346;--brand-d:#45192A;--gold:#B4883A;--gold-l:#EBD6A6;
+  --green:#15703D;--green-bg:#E1F2E6;--green-b:#9CCFAE;
+  --orange:#B4520A;--orange-bg:#FDEAD5;--orange-b:#EFBB86;
+  --red:#A3241C;--r:18px;
+  --serif:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",serif;
+}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+body.mopen{overflow:hidden}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer}
+main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:16px 16px 28px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.top{background:var(--brand);color:#FBF4E6;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;position:sticky;top:0;z-index:20}
+.brand{flex:1;text-align:center;min-width:0}
+.brand .t{font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.25}
+.brand .s{font-size:.72rem;color:var(--gold-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{background:rgba(255,255,255,.1);color:#FBF4E6;border:1px solid rgba(255,255,255,.28);
+  border-radius:14px;font-size:.78rem;font-weight:700;padding:6px 10px;min-height:46px;min-width:74px}
+.sadu{height:14px;background-repeat:repeat-x;background-size:auto 14px;border-bottom:2px solid var(--gold);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect width='28' height='14' fill='%2345192A'/%3E%3Cpath d='M0 7L7 0L14 7L7 14Z' fill='%23B4883A'/%3E%3Cpath d='M4 7L7 4L10 7L7 10Z' fill='%23F6EFE3'/%3E%3Cpath d='M16 7L21 2L26 7L21 12Z' fill='%237A3346'/%3E%3Ccircle cx='21' cy='7' r='1.6' fill='%23EBD6A6'/%3E%3C/svg%3E")}
+footer.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:14px 10px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+
+/* search */
+.slabel{display:block;font-weight:800;color:var(--brand);font-size:1.05rem;margin:2px 4px 8px}
+.sbox{display:flex;align-items:center;background:#fff;border:3px solid var(--gold);border-radius:22px;
+  padding:2px 12px;box-shadow:0 6px 20px rgba(91,35,51,.13)}
+.sbox:focus-within{border-color:var(--brand)}
+.sbox .sic{font-size:1.3rem;opacity:.7}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1.3rem;padding:16px 8px;color:var(--ink)}
+.sbox input::placeholder{color:#A8957F}
+.qx{border:0;background:#EFE5D6;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:1.05rem;flex:none}
+.rcount{color:var(--muted);font-size:.85rem;margin:12px 4px 6px}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:1rem;font-weight:800;
+  border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:56px;text-align:center;line-height:1.35}
+.btn.big{min-height:64px;font-size:1.15rem}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(91,35,51,.25)}
+.btn.settle{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.outline{border-color:var(--brand);color:var(--brand);background:transparent}
+.btn.ghost{background:transparent}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.45}
+.link{background:none;border:0;color:var(--brand);text-decoration:underline;text-underline-offset:4px;padding:8px 6px;font-size:.9rem;min-height:44px}
+.link.red{color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mt{margin-top:12px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:10px 14px;text-align:right;color:inherit}
+button.tile{width:100%}
+.tile .k{font-size:.8rem;color:var(--muted);font-weight:700}
+.tile .v{font-size:1.35rem;font-weight:900;line-height:1.3}
+.tile .u{font-size:.75rem;font-weight:700;color:var(--muted)}
+.tile.g{background:var(--green-bg);border-color:var(--green-b)} .tile.g .v{color:var(--green)}
+.tile.o{background:var(--orange-bg);border-color:var(--orange-b)} .tile.o .v{color:var(--orange)}
+.tile.wide{grid-column:1/-1}
+.prog{height:14px;border-radius:9px;background:var(--orange-bg);border:1px solid var(--orange-b);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--green)}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800;white-space:nowrap}
+.pill .d{width:10px;height:10px;border-radius:50%;background:currentColor}
+.pill.g{background:var(--green-bg);color:var(--green);border:1.5px solid var(--green-b)}
+.pill.o{background:var(--orange-bg);color:var(--orange);border:1.5px solid var(--orange-b)}
+
+/* result rows */
+.rrow{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:right;
+  background:var(--card);border:1.5px solid var(--line);border-inline-start:9px solid var(--orange);
+  border-radius:16px;padding:12px 14px;margin-bottom:10px;color:inherit}
+.rrow.done{border-inline-start-color:var(--green)}
+.rrow .rn{font-size:1.15rem;font-weight:800;line-height:1.4}
+.rrow .rn mark{background:#FFF0B8;color:inherit;border-radius:4px}
+.rrow .ra{grid-row:1/3;grid-column:2;font-size:1.2rem;font-weight:900;text-align:left;white-space:nowrap}
+.rrow .ra small{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.empty{text-align:center;background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);padding:20px 14px;margin-top:12px}
+.empty p{margin:0 0 12px;font-weight:700}
+
+/* banner */
+.banner{background:#FFF6DF;border:1.5px solid var(--gold);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:.92rem}
+.banner .btn{margin-top:8px;min-height:48px}
+
+/* person */
+.pcard{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--gold);border-radius:22px;padding:16px;text-align:center}
+.pname{font-family:var(--serif);font-size:1.7rem;color:var(--brand);margin:0;line-height:1.35}
+.psum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+h2.sec{font-size:1.05rem;color:var(--brand);margin:20px 4px 8px}
+.ccard{background:var(--card);border:1.5px solid var(--line);border-inline-start:9px solid var(--orange);border-radius:18px;padding:14px;margin-bottom:12px}
+.ccard.done{border-inline-start-color:var(--green)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.camt{font-size:1.5rem;font-weight:900}
+.cmeta{font-size:.85rem;color:var(--muted);margin:6px 0}
+.cmeta.g{color:var(--green);font-weight:800}
+.cact{display:flex;gap:6px;justify-content:space-between;margin-top:4px}
+.ccard .btn{margin-top:8px}
+
+/* list page */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;font-weight:800;font-size:.85rem;min-height:52px;color:var(--ink)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sorts{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-bottom:10px;flex-wrap:wrap}
+.sorts .chip{padding:6px 14px;min-height:44px}
+.lsum{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* data page */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:1.1rem;color:var(--brand)}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.card .btn{margin-top:10px}
+.steps{margin:6px 0 0;padding-inline-start:22px;font-size:.9rem;color:var(--muted)}
+.ok{color:var(--green);font-weight:800}
+
+/* import preview */
+.isum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.irow{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.irow.err{background:#FBE9E7;border-color:#E9B3AC}
+.irow.warn{background:#FFF4DC;border-color:#EBCB86}
+.irow.info{background:#EEF3FB;border-color:#B9CBE6}
+.irow input{width:28px;height:28px;flex:none;margin-top:4px;accent-color:var(--brand)}
+.irow .ib{flex:1;min-width:0}
+.irow .in{font-weight:800}
+.irow .im{font-size:.8rem;color:var(--muted)}
+.irow .iss{font-size:.82rem;font-weight:800;margin-top:2px}
+.irow.err .iss{color:var(--red)} .irow.warn .iss{color:#8A5A00} .irow.info .iss{color:#2B4E86}
+.irow .ia{font-weight:900;white-space:nowrap}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18%);padding:16px 0 calc(8px + env(safe-area-inset-bottom));display:grid;gap:8px}
+
+/* modal */
+.mwrap{position:fixed;inset:0;background:rgba(35,15,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:100}
+.modal{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@media(min-width:700px){.mwrap{align-items:center}.modal{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 8px;font-size:1.3rem;color:var(--brand)}
+.mmsg{font-size:1.1rem;line-height:1.8}
+.mmsg .amt{font-size:1.5rem;color:var(--green)}
+.mact{display:grid;gap:10px;margin-top:18px}
+.field label{display:block;font-weight:800;margin:14px 2px 6px}
+.field input{width:100%;font:inherit;font-size:1.25rem;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.field input:focus{outline:0;border-color:var(--brand)}
+.ferr{color:var(--red);font-weight:800;min-height:1.4em;margin-top:8px;font-size:.92rem}
+.sim{margin-top:8px}
+.sim .btn{min-height:50px;font-size:.92rem;justify-content:space-between;text-align:right;border-color:var(--gold);background:#FFF8E6}
+.target{background:var(--green-bg);border:1.5px solid var(--green-b);border-radius:14px;padding:10px 12px;margin-top:10px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* toast */
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;max-width:520px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:200;
+  background:#2A1C14;color:#fff;border-radius:16px;padding:10px 16px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:800;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);animation:up .2s}
+.toast button{background:var(--gold);color:#2A1C14;border:0;border-radius:12px;padding:8px 14px;font-weight:900;min-height:44px}
+
+/* lock */
+.lock{min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#7A3346,#3F1624 75%);color:#FBF4E6;
+  display:flex;flex-direction:column;align-items:center;padding:calc(26px + env(safe-area-inset-top)) 16px 0;text-align:center}
+.lock .orn{width:104px;height:104px}
+.ltitle{font-family:var(--serif);font-size:2.4rem;margin:6px 0 0;line-height:1.3}
+.lsub{color:var(--gold-l);font-size:.9rem;margin-top:2px}
+.lown{margin-top:14px;padding:8px 26px;border-top:1px solid rgba(235,214,166,.45);border-bottom:1px solid rgba(235,214,166,.45)}
+.lown .a{font-size:.85rem;color:var(--gold-l);letter-spacing:.5px}
+.lown .b{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:#F3DFAF}
+.lcard{background:var(--card);color:var(--ink);border-radius:26px;padding:16px 16px 12px;margin-top:20px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lmsg{font-weight:800;font-size:1.05rem;min-height:1.6em}
+.lmsg.bad{color:var(--red)}
+.dots{display:flex;gap:18px;justify-content:center;margin:12px 0 16px;direction:ltr}
+.dots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--brand)}
+.dots i.f{background:var(--brand)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.key{font-size:1.7rem;font-weight:800;min-height:66px;border-radius:18px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.key:active{background:#F1E6D4}
+.key.fn{font-size:.85rem;background:transparent;border-color:transparent;color:var(--brand)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lfoot{margin-top:auto;padding:18px 10px calc(14px + env(safe-area-inset-bottom));font-size:.78rem;color:var(--gold-l)}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="lock"><div class="ltitle">سجل النفعه</div></div></div>
+<noscript>يحتاج التطبيق إلى تفعيل JavaScript.</noscript>
+<script>
+'use strict';
+/* =====================================================================
+   سجل النفعه — دفتر إلكتروني شخصي
+   ملكية: هادي بن جابر القوزي — جميع الحقوق محفوظة
+   البيانات تُحفظ على الجهاز فقط (IndexedDB) ولا تُرسل لأي خادم.
+   ===================================================================== */
+const APP_VER = '1.0.0';
+const OWNER = 'هادي بن جابر القوزي';
+const PIN_LEN = 4;
+const KDF_ITER = 150000;
+const AUTOLOCK_MS = 2 * 60 * 1000;
+
+let S = null;          // الحالة: {persons, contribs, meta}
+let PIN = null;        // رمز الدخول في الذاكرة فقط أثناء الفتح
+let lastQ = '';
+let importData = null;
+let listFilter = 'pending', listSort = 'name';
+let hiddenAt = 0;
+
+/* ---------------- أدوات عامة ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const clone = o => JSON.parse(JSON.stringify(o));
+function toLatinDigits(s) {
+  return String(s ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+function norm(s) {
+  return toLatinDigits(s).toLowerCase()
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function cleanName(s) { return String(s ?? '').replace(/[‎‏‪-‮]/g, '').replace(/\s+/g, ' ').trim(); }
+function parseAmount(v) {
+  if (typeof v === 'number') return isFinite(v) ? Math.round(v * 100) / 100 : NaN;
+  let s = toLatinDigits(v).replace(/[٬,\s]/g, '').replace(/٫/g, '.');
+  const m = s.match(/\d+(\.\d+)?/);
+  return m ? Math.round(parseFloat(m[0]) * 100) / 100 : NaN;
+}
+const fmt = n => (Math.round((n || 0) * 100) / 100).toLocaleString('en-US');
+const money = n => `${fmt(n)} ريال`;
+function dGreg(ts) { try { return new Date(ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) + ' م'; } catch (e) { return isoDate(ts); } }
+function dHijri(ts) { try { return new Date(ts).toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+function dstr(ts) { if (!ts) return '—'; const h = dHijri(ts); return dGreg(ts) + (h ? ` (${h})` : ''); }
+function isoDate(ts) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function go(p) { if (location.hash === '#' + p) route(); else location.hash = '#' + p; }
+
+/* ---------------- قاعدة البيانات (IndexedDB) ---------------- */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('sijil-alnafaa', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  _tx(mode, fn) {
+    return new Promise((res, rej) => {
+      const tx = this.db.transaction('kv', mode); const st = tx.objectStore('kv');
+      const rq = fn(st); let out;
+      if (rq) rq.onsuccess = () => { out = rq.result; };
+      tx.oncomplete = () => res(out); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    });
+  },
+  get(k) { return this._tx('readonly', st => st.get(k)); },
+  set(k, v) { return this._tx('readwrite', st => st.put(v, k)); },
+  del(k) { return this._tx('readwrite', st => st.delete(k)); },
+  clear() { return this._tx('readwrite', st => st.clear()); }
+};
+function newState() { return { v: 1, persons: [], contribs: [], meta: { created: Date.now(), lastBackup: 0, lastChange: 0 } }; }
+async function save() {
+  S.meta.lastChange = Date.now();
+  try { await DB.set('state', S); }
+  catch (e) { await alertBox('تعذّر الحفظ', 'حدث خطأ أثناء حفظ البيانات على الجهاز. تأكد من وجود مساحة كافية ثم أعد المحاولة.<br><small>' + esc(e && e.message) + '</small>'); throw e; }
+}
+async function snapshot(label) { await DB.set('snap', { at: Date.now(), label, state: clone(S) }); }
+async function askPersist() { try { if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch (e) { } }
+
+/* ---------------- منطق البيانات ---------------- */
+const pById = id => S.persons.find(p => p.id === id);
+function buildIndex() {
+  const m = new Map();
+  for (const p of S.persons) m.set(p.id, { p, cs: [], total: 0, done: 0, pend: 0, pendN: 0 });
+  for (const c of S.contribs) {
+    const r = m.get(c.pid); if (!r) continue;
+    r.cs.push(c); r.total += c.amount;
+    if (c.settled) r.done += c.amount; else { r.pend += c.amount; r.pendN++; }
+  }
+  for (const r of m.values()) { r.status = (r.cs.length && r.pendN === 0) ? 'done' : 'pending'; r.cs.sort((a, b) => a.addedAt - b.addedAt); }
+  return m;
+}
+function stats() {
+  const idx = buildIndex(); const s = { persons: 0, total: 0, done: 0, pend: 0, doneN: 0, pendN: 0, pDone: 0, pPend: 0 };
+  for (const r of idx.values()) { if (!r.cs.length) continue; s.persons++; if (r.status === 'done') s.pDone++; else s.pPend++; }
+  for (const c of S.contribs) { s.total += c.amount; if (c.settled) { s.done += c.amount; s.doneN++; } else { s.pend += c.amount; s.pendN++; } }
+  return s;
+}
+function findSame(name) { const n = norm(name); return S.persons.filter(p => p.n === n); }
+function createPerson(name) { const p = { id: uid(), name: cleanName(name), n: norm(name), createdAt: Date.now() }; S.persons.push(p); return p; }
+function createContrib(pid, amount, extra = {}) {
+  const c = Object.assign({ id: uid(), pid, amount, addedAt: Date.now(), settled: false, settledAt: null }, extra);
+  S.contribs.push(c); return c;
+}
+function searchPersons(q, idx) {
+  const nq = norm(q); if (!nq) return [];
+  const toks = nq.split(' '), compact = nq.replace(/ /g, ''); const res = [];
+  for (const r of idx.values()) {
+    const n = r.p.n, nc = n.replace(/ /g, '');
+    if (toks.every(t => n.includes(t)) || nc.includes(compact)) {
+      const words = n.split(' ');
+      const score = n.startsWith(nq) ? 0 : words.some(w => w.startsWith(toks[0])) ? 1 : 2;
+      res.push([score, r]);
+    }
+  }
+  res.sort((a, b) => a[0] - b[0] || a[1].p.name.localeCompare(b[1].p.name, 'ar'));
+  return res.map(x => x[1]);
+}
+
+/* ---------------- نوافذ وتنبيهات ---------------- */
+function openModal(html, setup, onDismiss) {
+  const w = document.createElement('div'); w.className = 'mwrap';
+  w.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(w); document.body.classList.add('mopen');
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; w.remove(); if (!$('.mwrap')) document.body.classList.remove('mopen'); };
+  w.addEventListener('click', e => { if (e.target === w) { close(); onDismiss && onDismiss(); } });
+  setup && setup(w.firstElementChild, close);
+  const f = w.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 60);
+  return close;
+}
+function choiceBox(title, msg, options) { // options: [{label, cls, value}]
+  return new Promise(res => {
+    openModal(`<h3>${title}</h3><div class="mmsg">${msg}</div><div class="mact">${options.map((o, i) => `<button class="btn big ${o.cls || ''}" data-i="${i}">${o.label}</button>`).join('')}</div>`,
+      (m, close) => $$('[data-i]', m).forEach(b => b.onclick = () => { close(); res(options[+b.dataset.i].value); }),
+      () => res(null));
+  });
+}
+const confirmBox = (title, msg, ok = 'تأكيد', okCls = 'primary') =>
+  choiceBox(title, msg, [{ label: ok, cls: okCls, value: true }, { label: 'إلغاء', cls: 'ghost', value: false }]).then(v => !!v);
+const alertBox = (title, msg) => choiceBox(title, msg, [{ label: 'حسناً', cls: 'primary', value: true }]);
+function toast(msg, undo) {
+  $$('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `<span>${msg}</span>${undo ? '<button>تراجع</button>' : ''}`;
+  document.body.appendChild(t);
+  if (undo) t.querySelector('button').onclick = () => { t.remove(); undo(); };
+  setTimeout(() => t.remove(), undo ? 8000 : 3200);
+}
+function pill(done) { return done ? '<span class="pill g"><span class="d"></span>تمت التسوية</span>' : '<span class="pill o"><span class="d"></span>في انتظار التسوية</span>'; }
+
+/* ---------------- الهيكل العام ---------------- */
+function shell(inner, back) {
+  return `<header class="top">
+    ${back ? `<button class="hbtn" onclick="go('${back}')" aria-label="رجوع">→ رجوع</button>`
+      : `<button class="hbtn" onclick="go('/data')">📁 البيانات</button>`}
+    <div class="brand"><div class="t">سجل النفعه</div><div class="s">دفتر ${OWNER}</div></div>
+    <button class="hbtn" onclick="lockNow()">🔒 قفل</button>
+  </header><div class="sadu"></div>
+  <main>${inner}</main>
+  <footer class="foot">جميع الحقوق محفوظة – ${OWNER}</footer>`;
+}
+const app = document.getElementById('app');
+function route() {
+  $$('.mwrap').forEach(m => m.remove()); document.body.classList.remove('mopen');
+  if (!PIN || !S) { renderLock(); return; }
+  const h = (location.hash || '#/').slice(1); const parts = h.split('/');
+  const r = parts[1] || '', arg = decodeURIComponent(parts[2] || '');
+  if (r === 'p') renderPerson(arg);
+  else if (r === 'list') renderList();
+  else if (r === 'data') renderData();
+  else if (r === 'import') renderImport();
+  else renderHome();
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+/* ---------------- الصفحة الرئيسية ---------------- */
+function statTiles(st, full) {
+  const t = (k, v, u, cls = '', act = '') => `<${act ? 'button' : 'div'} class="tile ${cls}" ${act ? `onclick="${act}"` : ''}><div class="k">${k}</div><div class="v">${v}</div>${u ? `<div class="u">${u}</div>` : ''}</${act ? 'button' : 'div'}>`;
+  let h = t('الأشخاص المسجلون', fmt(st.persons), 'شخص', '', "listFilter='all';go('/list')")
+    + t('إجمالي المبالغ المسجلة', fmt(st.total), 'ريال')
+    + t('تمت تسويته', fmt(st.done), 'ريال', 'g', "listFilter='done';go('/list')")
+    + t('في انتظار التسوية', fmt(st.pend), 'ريال', 'o', "listFilter='pending';go('/list')")
+    + t('حالات تمت تسويتها', fmt(st.doneN), 'مساهمة', 'g', "listFilter='done';go('/list')")
+    + t('حالات تنتظر التسوية', fmt(st.pendN), 'مساهمة', 'o', "listFilter='pending';go('/list')");
+  if (full) h += t('أشخاص تمت تسوية مبالغهم', fmt(st.pDone), 'شخص', 'g') + t('أشخاص لديهم مبالغ معلّقة', fmt(st.pPend), 'شخص', 'o');
+  return `<div class="stats">${h}</div>`;
+}
+function backupBanner() {
+  if (!S.contribs.length) return '';
+  const lb = S.meta.lastBackup || 0;
+  if (S.meta.lastChange <= lb || Date.now() - lb < 7 * 864e5) return '';
+  return `<div class="banner">💾 ${lb ? 'آخر نسخة احتياطية كانت في ' + dGreg(lb) + '، وأُضيفت بيانات بعدها.' : 'لم تُحفظ أي نسخة احتياطية بعد.'} احفظ نسخة لحماية بياناتك من الضياع.
+    <button class="btn outline" onclick="makeBackup()">حفظ نسخة احتياطية الآن</button></div>`;
+}
+function renderHome() {
+  const st = stats();
+  app.innerHTML = shell(`
+    <section class="search">
+      <label class="slabel" for="q">🔎 ابحث عن اسم الشخص</label>
+      <div class="sbox"><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"
+        placeholder="اكتب الاسم أو جزءاً منه…" value="${esc(lastQ)}"><button id="qx" class="qx" aria-label="مسح البحث" hidden>✕</button></div>
+    </section>
+    <div id="results"></div>
+    <div id="homeMore">
+      <div style="height:14px"></div>
+      ${backupBanner()}
+      <button class="btn big primary" onclick="openAdd()">＋ إضافة شخص جديد</button>
+      ${statTiles(st)}
+      <div class="row2"><button class="btn" onclick="listFilter='pending';go('/list')">📋 قائمة المعلّقين والإحصائيات</button>
+      <button class="btn" onclick="go('/data')">📁 Excel والنسخ الاحتياطي</button></div>
+    </div>`);
+  const q = $('#q');
+  q.addEventListener('input', doSearch);
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); });
+  $('#qx').onclick = () => { q.value = ''; doSearch(); q.focus(); };
+  if (lastQ) doSearch();
+}
+function resultRow(r, amountMode) {
+  const amt = amountMode === 'pend' ? r.pend : r.total;
+  const sub = r.cs.length > 1 ? `${r.cs.length} مساهمات` : '';
+  const partial = r.status === 'pending' && r.done > 0 ? `<small>المتبقي ${fmt(r.pend)}</small>` : (sub ? `<small>${sub}</small>` : '');
+  return `<button class="rrow ${r.status === 'done' ? 'done' : ''}" onclick="go('/p/${r.p.id}')">
+    <div class="rn">${esc(r.p.name)}</div><div class="ra">${money(amt)}${amountMode === 'pend' && sub ? `<small>${sub}</small>` : partial}</div>
+    <div class="rp">${pill(r.status === 'done')}</div></button>`;
+}
+function doSearch() {
+  const q = $('#q'); lastQ = q.value;
+  const box = $('#results'), more = $('#homeMore');
+  $('#qx').hidden = !lastQ;
+  if (!norm(lastQ)) { box.innerHTML = ''; more.hidden = false; return; }
+  more.hidden = true;
+  const res = searchPersons(lastQ, buildIndex());
+  if (!res.length) {
+    box.innerHTML = `<div class="empty"><p>لا يوجد اسم مطابق لـ «${esc(lastQ.trim())}»</p>
+      <button class="btn primary" onclick="openAdd($('#q').value)">＋ إضافة «${esc(lastQ.trim())}» كشخص جديد</button></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="rcount">${res.length === 1 ? 'نتيجة واحدة' : res.length + ' نتيجة'}</div>` + res.slice(0, 150).map(r => resultRow(r)).join('');
+}
+
+/* ---------------- صفحة الشخص ---------------- */
+function renderPerson(id) {
+  const r = buildIndex().get(id);
+  if (!r) { go('/'); return; }
+  const cards = r.cs.map((c, i) => `
+    <div class="ccard ${c.settled ? 'done' : ''}">
+      <div class="chead"><div class="camt">${money(c.amount)}</div>${pill(c.settled)}</div>
+      <div class="cmeta">${r.cs.length > 1 ? `المساهمة ${i + 1} — ` : ''}سُجّلت في: ${dstr(c.addedAt)}${c.src === 'excel' ? ' — من ملف Excel' : ''}</div>
+      ${c.settled
+        ? `<div class="cmeta g">✓ تمت التسوية في: ${dstr(c.settledAt)}</div>
+           <button class="btn ghost" onclick="unsettle('${c.id}')">↶ تراجع عن التسوية</button>`
+        : `<button class="btn big settle" onclick="settle('${c.id}')">✓ تسجيل التسوية</button>`}
+      <div class="cact"><button class="link" onclick="editAmount('${c.id}')">✎ تعديل المبلغ</button>
+      <button class="link red" onclick="delContrib('${c.id}')">🗑 حذف المساهمة</button></div>
+    </div>`).join('');
+  app.innerHTML = shell(`
+    <section class="pcard">
+      <h1 class="pname">${esc(r.p.name)}</h1>
+      <button class="link" onclick="editName('${id}')">✎ تعديل الاسم</button>
+      <div class="psum">
+        <div class="tile"><div class="k">إجمالي ما قدّمه</div><div class="v">${fmt(r.total)}</div><div class="u">ريال</div></div>
+        ${r.pend > 0
+          ? `<div class="tile o"><div class="k">في انتظار التسوية</div><div class="v">${fmt(r.pend)}</div><div class="u">ريال</div></div>`
+          : `<div class="tile g"><div class="k">الحالة</div><div class="v" style="font-size:1.1rem">✓ تمت تسوية الكل</div></div>`}
+      </div>
+    </section>
+    <h2 class="sec">المساهمات (${r.cs.length})</h2>
+    ${cards}
+    <button class="btn big outline" onclick="openAddContrib('${id}')">＋ إضافة مساهمة جديدة لنفس الشخص</button>
+    <div style="text-align:center;margin-top:18px"><button class="link red" onclick="delPerson('${id}')">حذف هذا الشخص وكل مساهماته</button></div>
+  `, '/');
+}
+async function settle(cid) {
+  const c = S.contribs.find(x => x.id === cid); if (!c || c.settled) return;
+  const p = pById(c.pid);
+  const ok = await confirmBox('تأكيد التسوية', `هل أعدت مبلغ<br><b class="amt">${money(c.amount)}</b><br>إلى <b>${esc(p.name)}</b>؟`, '✓ نعم، تمت التسوية', 'settle');
+  if (!ok) return;
+  c.settled = true; c.settledAt = Date.now(); await save(); route();
+  toast('✓ تم تسجيل التسوية', async () => { c.settled = false; c.settledAt = null; await save(); route(); });
+}
+async function unsettle(cid) {
+  const c = S.contribs.find(x => x.id === cid); if (!c || !c.settled) return;
+  const p = pById(c.pid);
+  const ok = await confirmBox('التراجع عن التسوية', `ستعود مساهمة <b>${money(c.amount)}</b> من <b>${esc(p.name)}</b> إلى حالة «في انتظار التسوية».`, '↶ نعم، تراجع', 'primary');
+  if (!ok) return;
+  const prev = c.settledAt; c.settled = false; c.settledAt = null; await save(); route();
+  toast('أُعيدت إلى «في انتظار التسوية»', async () => { c.settled = true; c.settledAt = prev; await save(); route(); });
+}
+function amountModal(title, intro, initial, onSave) {
+  openModal(`<h3>${title}</h3>${intro}
+    <div class="field"><label for="ea">المبلغ بالريال السعودي</label><input id="ea" inputmode="decimal" autocomplete="off" value="${initial ?? ''}" autofocus></div>
+    <div class="ferr" id="eerr"></div>
+    <div class="mact"><button class="btn big primary" id="eok">حفظ</button><button class="btn big ghost" id="ecl">إلغاء</button></div>`,
+    (m, close) => {
+      const go2 = async () => {
+        const a = parseAmount($('#ea', m).value);
+        if (!(a > 0)) { $('#eerr', m).textContent = 'اكتب مبلغاً صحيحاً أكبر من صفر'; return; }
+        close(); await onSave(a);
+      };
+      $('#eok', m).onclick = go2; $('#ecl', m).onclick = close;
+      $('#ea', m).addEventListener('keydown', e => { if (e.key === 'Enter') go2(); });
+    });
+}
+function editAmount(cid) {
+  const c = S.contribs.find(x => x.id === cid); if (!c) return;
+  amountModal('تعديل المبلغ', `<div class="mmsg">${esc(pById(c.pid).name)}</div>`, c.amount, async a => {
+    const old = c.amount; c.amount = a; await save(); route();
+    toast(`عُدّل المبلغ إلى ${money(a)}`, async () => { c.amount = old; await save(); route(); });
+  });
+}
+function editName(pid) {
+  const p = pById(pid); if (!p) return;
+  openModal(`<h3>تعديل الاسم</h3>
+    <div class="field"><label for="en">الاسم الكامل</label><input id="en" autocomplete="off" value="${esc(p.name)}" autofocus></div>
+    <div class="ferr" id="nerr"></div>
+    <div class="mact"><button class="btn big primary" id="nok">حفظ</button><button class="btn big ghost" id="ncl">إلغاء</button></div>`,
+    (m, close) => {
+      $('#nok', m).onclick = async () => {
+        const v = cleanName($('#en', m).value);
+        if (v.length < 2) { $('#nerr', m).textContent = 'اكتب الاسم'; return; }
+        close(); const old = p.name; p.name = v; p.n = norm(v); await save(); route();
+        toast('تم تعديل الاسم', async () => { p.name = old; p.n = norm(old); await save(); route(); });
+      };
+      $('#ncl', m).onclick = close;
+    });
+}
+async function delContrib(cid) {
+  const c = S.contribs.find(x => x.id === cid); if (!c) return;
+  const p = pById(c.pid); const only = S.contribs.filter(x => x.pid === c.pid).length === 1;
+  const ok = await confirmBox('حذف المساهمة', `سيتم حذف مساهمة <b>${money(c.amount)}</b> من <b>${esc(p.name)}</b>.${only ? '<br>وهي المساهمة الوحيدة، لذلك سيُحذف الاسم من السجل أيضاً.' : ''}`, '🗑 نعم، احذف', 'danger');
+  if (!ok) return;
+  S.contribs = S.contribs.filter(x => x.id !== cid);
+  if (only) S.persons = S.persons.filter(x => x.id !== p.id);
+  await save();
+  if (only) go('/'); else route();
+  toast('تم الحذف', async () => { S.contribs.push(c); if (only) S.persons.push(p); await save(); go('/p/' + p.id); });
+}
+async function delPerson(pid) {
+  const p = pById(pid); if (!p) return;
+  const cs = S.contribs.filter(x => x.pid === pid);
+  const ok = await confirmBox('حذف الشخص', `سيتم حذف <b>${esc(p.name)}</b> وجميع مساهماته (${cs.length}) بمجموع <b>${money(cs.reduce((a, c) => a + c.amount, 0))}</b>.`, '🗑 نعم، احذف', 'danger');
+  if (!ok) return;
+  S.persons = S.persons.filter(x => x.id !== pid); S.contribs = S.contribs.filter(x => x.pid !== pid);
+  await save(); go('/');
+  toast('تم حذف الشخص', async () => { S.persons.push(p); S.contribs.push(...cs); await save(); go('/p/' + pid); });
+}
+
+/* ---------------- إضافة شخص / مساهمة ---------------- */
+function openAdd(prefill = '') {
+  let target = null; // شخص موجود نضيف له
+  openModal(`<h3 id="atitle">إضافة شخص جديد</h3>
+    <div id="atarget"></div>
+    <div class="field" id="anf"><label for="an">اسم الشخص</label><input id="an" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(cleanName(prefill))}" ${prefill ? '' : 'autofocus'}></div>
+    <div class="sim" id="asim"></div>
+    <div class="field"><label for="aa">المبلغ الذي دفعه (ريال سعودي)</label><input id="aa" inputmode="decimal" autocomplete="off" placeholder="مثال: 500" ${prefill ? 'autofocus' : ''}></div>
+    <div class="ferr" id="aerr"></div>
+    <div class="mact"><button class="btn big primary" id="aok">حفظ</button><button class="btn big ghost" id="acl">إلغاء</button></div>`,
+    (m, close) => {
+      const nameI = $('#an', m), amtI = $('#aa', m), err = $('#aerr', m);
+      const showSim = () => {
+        if (target) { $('#asim', m).innerHTML = ''; return; }
+        const v = nameI.value; if (norm(v).length < 2) { $('#asim', m).innerHTML = ''; return; }
+        const idx = buildIndex(); const res = searchPersons(v, idx).slice(0, 3);
+        $('#asim', m).innerHTML = res.length ? `<div style="font-size:.85rem;color:var(--muted);font-weight:700">أسماء موجودة مشابهة — اضغط لإضافة المبلغ لصاحبها بدلاً من تكرار اسمه:</div>` +
+          res.map(r => `<button class="btn" data-pid="${r.p.id}"><span>${esc(r.p.name)}</span><span>${money(r.total)}</span></button>`).join('') : '';
+        $$('[data-pid]', m).forEach(b => b.onclick = () => setTarget(b.dataset.pid));
+      };
+      const setTarget = pid => {
+        target = pid ? pById(pid) : null;
+        $('#anf', m).hidden = !!target;
+        $('#atitle', m).textContent = target ? 'إضافة مساهمة جديدة' : 'إضافة شخص جديد';
+        $('#atarget', m).innerHTML = target ? `<div class="target"><span>لـ: ${esc(target.name)}</span><button class="link" id="aun">تغيير</button></div>` : '';
+        if (target) $('#aun', m).onclick = () => setTarget(null);
+        showSim(); (target ? amtI : nameI).focus();
+      };
+      nameI.addEventListener('input', showSim); showSim();
+      const submit = async () => {
+        err.textContent = '';
+        const amount = parseAmount(amtI.value);
+        let pid = target && target.id;
+        if (!pid) {
+          const name = cleanName(nameI.value);
+          if (norm(name).length < 2) { err.textContent = 'اكتب اسم الشخص'; nameI.focus(); return; }
+          if (!(amount > 0)) { err.textContent = 'اكتب المبلغ بشكل صحيح (أكبر من صفر)'; amtI.focus(); return; }
+          const same = findSame(name);
+          if (same.length) {
+            const ch = await choiceBox('الاسم موجود مسبقاً', `يوجد في السجل شخص باسم <b>${esc(same[0].name)}</b>.<br>ماذا تريد؟`, [
+              { label: '＋ إضافة المبلغ كمساهمة جديدة له', cls: 'primary', value: 'add' },
+              { label: 'إنشاء شخص مستقل (شخص آخر بنفس الاسم)', cls: 'outline', value: 'new' },
+              { label: 'إلغاء', cls: 'ghost', value: null }]);
+            if (!ch) return;
+            pid = ch === 'add' ? same[0].id : createPerson(name).id;
+          } else pid = createPerson(name).id;
+        } else if (!(amount > 0)) { err.textContent = 'اكتب المبلغ بشكل صحيح (أكبر من صفر)'; amtI.focus(); return; }
+        createContrib(pid, amount);
+        close(); await save(); lastQ = ''; go('/p/' + pid);
+        toast('✓ تم الحفظ');
+      };
+      $('#aok', m).onclick = submit; $('#acl', m).onclick = close;
+      amtI.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+    });
+}
+function openAddContrib(pid) {
+  const p = pById(pid); if (!p) return;
+  amountModal('إضافة مساهمة جديدة', `<div class="target"><span>لـ: ${esc(p.name)}</span></div>`, '', async a => {
+    createContrib(pid, a); await save(); route(); toast('✓ أُضيفت المساهمة');
+  });
+}
+
+/* ---------------- الإحصائيات والقوائم ---------------- */
+function renderList() {
+  const st = stats(); const idx = buildIndex();
+  let rows = [...idx.values()].filter(r => r.cs.length);
+  const cnt = { pending: rows.filter(r => r.status === 'pending').length, done: rows.filter(r => r.status === 'done').length, all: rows.length };
+  if (listFilter !== 'all') rows = rows.filter(r => r.status === listFilter);
+  const amtOf = r => listFilter === 'pending' ? r.pend : r.total;
+  rows.sort(listSort === 'amount' ? (a, b) => amtOf(b) - amtOf(a) || a.p.name.localeCompare(b.p.name, 'ar') : (a, b) => a.p.name.localeCompare(b.p.name, 'ar'));
+  const sum = rows.reduce((a, r) => a + amtOf(r), 0);
+  const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+  const ch = (k, l) => `<button class="chip ${listFilter === k ? 'on' : ''}" onclick="listFilter='${k}';renderList()">${l} (${cnt[k]})</button>`;
+  const so = (k, l) => `<button class="chip ${listSort === k ? 'on' : ''}" onclick="listSort='${k}';renderList()">${l}</button>`;
+  app.innerHTML = shell(`
+    <h2 class="sec" style="margin-top:4px">📊 لوحة الإحصائيات</h2>
+    ${statTiles(st, true)}
+    <div class="tile wide" style="margin-top:10px"><div class="k">نسبة ما تمت تسويته من إجمالي المبالغ: ${pct}%</div><div class="prog"><i style="width:${pct}%"></i></div></div>
+    <h2 class="sec">📋 قائمة الأشخاص</h2>
+    <div class="chips">${ch('pending', 'في الانتظار')}${ch('done', 'تمت التسوية')}${ch('all', 'الكل')}</div>
+    <div class="sorts"><span>الترتيب:</span>${so('name', 'حسب الاسم')}${so('amount', 'حسب المبلغ')}</div>
+    <div class="lsum"><span>${rows.length} شخص</span><span>${listFilter === 'pending' ? 'المعلّق: ' : 'المجموع: '}${money(sum)}</span></div>
+    ${rows.length ? rows.map(r => resultRow(r, listFilter === 'pending' ? 'pend' : 'total')).join('') : '<div class="empty"><p>لا يوجد أحد في هذه القائمة</p></div>'}
+  `, '/');
+}
+
+/* ---------------- البيانات: Excel والنسخ الاحتياطي والأمان ---------------- */
+async function renderData() {
+  const snap = await DB.get('snap');
+  let persisted = null; try { persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { }
+  const lb = S.meta.lastBackup;
+  app.innerHTML = shell(`
+    <div class="card"><h2>📥 استيراد الأسماء من Excel</h2>
+      <p>لنقل الدفتر الورقي دفعة واحدة: حمّل النموذج، اكتب فيه الأسماء والمبالغ، ثم اختر الملف. ستظهر معاينة قبل الاعتماد، ولن يُحذف أي شيء من بياناتك الحالية.</p>
+      <button class="btn" onclick="downloadTemplate()">⬇️ تحميل نموذج Excel الجاهز</button>
+      <button class="btn primary" onclick="pickImport()">📂 اختيار ملف Excel للاستيراد</button>
+    </div>
+    <div class="card"><h2>📤 تصدير إلى Excel</h2>
+      <p>ملف Excel بكل الأسماء والمبالغ وحالة التسوية والإحصائيات.</p>
+      <button class="btn" onclick="exportExcel()">⬇️ تصدير جميع البيانات إلى Excel</button>
+    </div>
+    <div class="card"><h2>💾 النسخ الاحتياطي والنقل لجوال جديد</h2>
+      <p>النسخة الاحتياطية ملف مشفّر برمز الدخول، لا يمكن فتحه إلا بالرمز. احفظه في مكان آمن (الملفات، iCloud، Google Drive، أو أرسله لنفسك).</p>
+      <div style="font-size:.9rem">آخر نسخة: <b>${lb ? dGreg(lb) : 'لا توجد بعد'}</b></div>
+      <button class="btn primary" onclick="makeBackup()">💾 حفظ نسخة احتياطية الآن</button>
+      <button class="btn" onclick="pickRestore()">♻️ استعادة من نسخة احتياطية</button>
+      <ol class="steps"><li>في الجوال القديم: «حفظ نسخة احتياطية».</li><li>انقل الملف للجوال الجديد.</li><li>افتح التطبيق في الجديد، أنشئ رمز دخول، ثم «استعادة من نسخة احتياطية» وأدخل الرمز الذي كان مستخدماً عند حفظ النسخة.</li></ol>
+    </div>
+    ${snap ? `<div class="card"><h2>↶ إلغاء آخر عملية</h2><p>يمكن إرجاع البيانات كما كانت قبل: <b>${esc(snap.label)}</b> (${dGreg(snap.at)}).</p><button class="btn" onclick="revertSnap()">↶ إرجاع البيانات لما قبل هذه العملية</button></div>` : ''}
+    <div class="card"><h2>🔒 الأمان والخصوصية</h2>
+      <p>جميع البيانات محفوظة داخل هذا الجوال فقط ولا تُرسل إلى أي جهة. يُقفل التطبيق تلقائياً عند الخروج منه لأكثر من دقيقتين.</p>
+      <div style="font-size:.9rem">الحفظ الدائم على الجهاز: ${persisted === true ? '<span class="ok">✓ مفعّل</span>' : persisted === false ? 'مفعّل بشكل عادي — يُنصح بإضافة التطبيق للشاشة الرئيسية وحفظ نسخة احتياطية دورية' : 'غير معروف'}</div>
+      <button class="btn" onclick="changePin()">🔑 تغيير رمز الدخول</button>
+    </div>
+    <div class="card" style="text-align:center"><p style="margin:0">سجل النفعه — الإصدار ${APP_VER}<br>${fmt(S.persons.length)} شخص · ${fmt(S.contribs.length)} مساهمة</p></div>
+  `, '/');
+}
+async function revertSnap() {
+  const snap = await DB.get('snap'); if (!snap) return;
+  const ok = await confirmBox('إرجاع البيانات', `ستعود البيانات كما كانت قبل «${esc(snap.label)}» (${fmt(snap.state.persons.length)} شخص، ${fmt(snap.state.contribs.length)} مساهمة).`, '↶ نعم، أرجعها', 'primary');
+  if (!ok) return;
+  S = snap.state; await save(); await DB.del('snap'); go('/'); toast('تم إرجاع البيانات');
+}
+
+/* ---------- حفظ/مشاركة ملف ---------- */
+async function saveFile(blob, filename) {
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  if (coarse && navigator.canShare) {
+    try {
+      const file = new File([blob], filename, { type: blob.type });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: filename }); return 'shared'; }
+    } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  return 'downloaded';
+}
+function pickFile(accept) {
+  return new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept;
+    inp.onchange = () => res(inp.files[0] || null); inp.click();
+  });
+}
+
+/* ---------- ZIP + XLSX (بدون مكتبات خارجية) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files, mime) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), d = f.data, crc = crc32(d);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true); lh.setUint16(12, 0x5A21, true); lh.setUint32(14, crc, true); lh.setUint32(18, d.length, true);
+    lh.setUint32(22, d.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), nm, d);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x5A21, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, d.length, true); ch.setUint32(24, d.length, true); ch.setUint16(28, nm.length, true);
+    ch.setUint32(42, off, true);
+    cd.push(new Uint8Array(ch.buffer), nm); off += 30 + nm.length + d.length;
+  }
+  const cdSize = cd.reduce((a, b) => a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, new Uint8Array(end.buffer)], { type: mime });
+}
+async function unzip(buf) {
+  const dv = new DataView(buf); let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not-zip');
+  const n = dv.getUint16(e + 10, true), cdOff = dv.getUint32(e + 16, true);
+  const dec = new TextDecoder(), ents = {}; let p = cdOff;
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(buf, p + 46, nlen));
+    ents[name.toLowerCase()] = { method, csize, lho }; p += 46 + nlen + elen + clen;
+  }
+  return {
+    async text(name) {
+      const f = ents[name.toLowerCase()]; if (!f) return null;
+      const lnl = dv.getUint16(f.lho + 26, true), lel = dv.getUint16(f.lho + 28, true);
+      const data = new Uint8Array(buf, f.lho + 30 + lnl + lel, f.csize);
+      let u8;
+      if (f.method === 0) u8 = data;
+      else if (f.method === 8) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('no-inflate');
+        u8 = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      } else throw new Error('zip-method');
+      return dec.decode(u8);
+    }
+  };
+}
+const XE = s => String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const colL = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function xlsxBlob(sheets) {
+  const enc = new TextEncoder(), files = [];
+  const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  files.push({ name: '[Content_Types].xml', data: enc.encode(head + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`) });
+  files.push({ name: '_rels/.rels', data: enc.encode(head + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`) });
+  files.push({ name: 'xl/workbook.xml', data: enc.encode(head + `<workbook xmlns="${NS}" xmlns:r="${RNS}"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="20000" windowHeight="12000"/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${XE(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`) });
+  files.push({ name: 'xl/_rels/workbook.xml.rels', data: enc.encode(head + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${RNS}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${RNS}/styles" Target="styles.xml"/></Relationships>`) });
+  // الأنماط: 0 عادي، 1 رأس الجدول، 2 رقم، 3 أخضر، 4 برتقالي، 5 عنوان
+  files.push({ name: 'xl/styles.xml', data: enc.encode(head + `<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts><fonts count="5"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FF15703D"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFB4520A"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF5B2333"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5B2333"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`) });
+  sheets.forEach((sh, i) => {
+    let x = head + `<worksheet xmlns="${NS}"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"${i === 0 ? ' tabSelected="1"' : ''}>${sh.freeze !== false ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : ''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="22" customHeight="1"/><cols>${sh.widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`;
+    sh.rows.forEach((row, ri) => {
+      x += `<row r="${ri + 1}">`;
+      row.forEach((v, ci) => {
+        if (v === null || v === undefined || v === '') return;
+        const ref = colL(ci) + (ri + 1);
+        let s = sh.style ? sh.style(ri, ci, v) : (ri === 0 ? 1 : 0);
+        if (typeof v === 'number') x += `<c r="${ref}" s="${s || 2}"><v>${v}</v></c>`;
+        else x += `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      });
+      x += '</row>';
+    });
+    x += '</sheetData></worksheet>';
+    files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: enc.encode(x) });
+  });
+  return zipStore(files, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+async function readXlsx(buf) {
+  const z = await unzip(buf);
+  const P = s => new DOMParser().parseFromString(s, 'application/xml');
+  const byTag = (el, t) => [...el.getElementsByTagNameNS('*', t)];
+  const wbT = await z.text('xl/workbook.xml'); if (!wbT) throw new Error('not-xlsx');
+  const wb = P(wbT); const sheet = byTag(wb, 'sheet')[0]; if (!sheet) throw new Error('no-sheet');
+  const rid = [...sheet.attributes].find(a => a.localName === 'id' && a.prefix)?.value;
+  let path = 'xl/worksheets/sheet1.xml';
+  const relT = await z.text('xl/_rels/workbook.xml.rels');
+  if (relT && rid) {
+    const rel = byTag(P(relT), 'Relationship').find(r => r.getAttribute('Id') === rid);
+    if (rel) { const t = rel.getAttribute('Target'); path = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); }
+  }
+  const ssT = await z.text('xl/sharedStrings.xml');
+  const ss = ssT ? byTag(P(ssT), 'si').map(si => byTag(si, 't').filter(t => !t.parentNode || t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const shT = await z.text(path); if (!shT) throw new Error('no-sheet');
+  const rows = [];
+  for (const row of byTag(P(shT), 'row')) {
+    const arr = []; let auto = 0;
+    for (const c of byTag(row, 'c')) {
+      const r = c.getAttribute('r'); let ci = auto;
+      if (r) { const L = r.replace(/\d+/g, ''); ci = 0; for (const ch of L) ci = ci * 26 + (ch.charCodeAt(0) - 64); ci--; }
+      auto = ci + 1;
+      const t = c.getAttribute('t'); const vEl = byTag(c, 'v')[0]; let v = vEl ? vEl.textContent : '';
+      if (t === 's') v = ss[+v] ?? '';
+      else if (t === 'inlineStr') v = byTag(c, 't').map(x => x.textContent).join('');
+      else if (t === 'b') v = v === '1';
+      else if ((!t || t === 'n') && v !== '') v = Number(v);
+      arr[ci] = v;
+    }
+    const rn = +row.getAttribute('r') || rows.length + 1;
+    rows[rn - 1] = arr;
+  }
+  return rows.map(r => r || []);
+}
+function parseCSV(txt) {
+  txt = txt.replace(/^﻿/, '');
+  const first = txt.split(/\r?\n/)[0] || '';
+  const sep = (first.split(';').length > first.split(',').length) ? ';' : (first.split('\t').length > first.split(',').length ? '\t' : ',');
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+/* ---------- القالب والتصدير ---------- */
+async function downloadTemplate() {
+  const blob = xlsxBlob([
+    { name: 'البيانات', widths: [42, 16, 22], rows: [['الاسم', 'المبلغ', 'الحالة (اختياري)']] },
+    { name: 'طريقة التعبئة', widths: [100], freeze: false, style: (r) => r === 0 ? 5 : 0, rows: [
+      ['نموذج استيراد — سجل النفعه'],
+      ['1) اكتب في ورقة «البيانات» اسم الشخص في العمود الأول (الاسم) والمبلغ بالريال في العمود الثاني (المبلغ).'],
+      ['2) سطر واحد لكل مبلغ. إذا دفع الشخص أكثر من مرة اكتب كل مبلغ في سطر مستقل بنفس الاسم.'],
+      ['3) المبلغ أرقام فقط، مثل: 500 أو 1500 (يمكن كتابتها بالأرقام العربية ٥٠٠).'],
+      ['4) عمود «الحالة» اختياري: اكتب «تمت التسوية» إذا سبق إعادة المبلغ، أو اتركه فارغاً.'],
+      ['5) لا تغيّر عناوين الأعمدة في السطر الأول. احفظ الملف بصيغة xlsx.'],
+      ['6) في التطبيق: البيانات ← اختيار ملف Excel للاستيراد ← راجع المعاينة ← اعتماد الاستيراد.']] }
+  ]);
+  await saveFile(blob, 'نموذج-استيراد-سجل-النفعه.xlsx');
+}
+async function exportExcel() {
+  const idx = buildIndex();
+  const people = [...idx.values()].filter(r => r.cs.length).sort((a, b) => a.p.name.localeCompare(b.p.name, 'ar'));
+  const st = stats();
+  const rows1 = [['م', 'الاسم', 'المبلغ', 'الحالة', 'تاريخ التسجيل', 'تاريخ التسوية']]; let n = 0;
+  for (const r of people) for (const c of r.cs) rows1.push([++n, r.p.name, c.amount, c.settled ? 'تمت التسوية' : 'في انتظار التسوية', isoDate(c.addedAt), c.settled ? isoDate(c.settledAt) : '']);
+  const rows2 = [['الاسم', 'عدد المساهمات', 'الإجمالي', 'تمت تسويته', 'في انتظار التسوية', 'الحالة']];
+  for (const r of people) rows2.push([r.p.name, r.cs.length, r.total, r.done, r.pend, r.status === 'done' ? 'تمت التسوية' : 'في انتظار التسوية']);
+  const rows3 = [['البند', 'القيمة'], ['عدد الأشخاص', st.persons], ['إجمالي المبالغ المسجلة (ريال)', st.total], ['إجمالي ما تمت تسويته (ريال)', st.done],
+    ['إجمالي ما ينتظر التسوية (ريال)', st.pend], ['عدد الحالات التي تمت تسويتها', st.doneN], ['عدد الحالات التي تنتظر التسوية', st.pendN],
+    ['عدد الأشخاص الذين تمت تسوية مبالغهم', st.pDone], ['عدد الأشخاص الذين لديهم مبالغ معلّقة', st.pPend], ['تاريخ التصدير', isoDate(Date.now())], ['المالك', OWNER]];
+  const stStyle = (r, c, v) => r === 0 ? 1 : (v === 'تمت التسوية' ? 3 : v === 'في انتظار التسوية' ? 4 : 0);
+  const blob = xlsxBlob([
+    { name: 'السجل', widths: [7, 40, 14, 20, 16, 16], rows: rows1, style: stStyle },
+    { name: 'حسب الشخص', widths: [40, 14, 14, 14, 18, 20], rows: rows2, style: stStyle },
+    { name: 'الإحصائيات', widths: [42, 22], rows: rows3 }
+  ]);
+  await saveFile(blob, `سجل-النفعه-${isoDate(Date.now())}.xlsx`);
+}
+
+/* ---------- الاستيراد ---------- */
+async function pickImport() {
+  const f = await pickFile('.xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv');
+  if (f) await handleImportFile(f);
+}
+function excelDate(v) {
+  if (typeof v === 'number' && v > 20000 && v < 80000) return Date.UTC(1899, 11, 30) + Math.round(v * 864e5);
+  const s = toLatinDigits(v).trim(); const m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/) || null;
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3], 12).getTime();
+  const m2 = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+  if (m2) return new Date(+m2[3], +m2[2] - 1, +m2[1], 12).getTime();
+  return null;
+}
+async function handleImportFile(file) {
+  try {
+    if (/\.xls$/i.test(file.name)) { await alertBox('صيغة قديمة', 'هذا الملف بصيغة Excel القديمة (xls). افتحه في Excel واحفظه بصيغة <b>xlsx</b> ثم أعد المحاولة.'); return; }
+    const buf = await file.arrayBuffer();
+    const rows = /\.(csv|txt)$/i.test(file.name) ? parseCSV(new TextDecoder().decode(buf)) : await readXlsx(buf);
+    importData = analyzeImport(rows, file.name);
+    if (!importData.rows.length) { await alertBox('الملف فارغ', 'لم يُعثر على أسماء ومبالغ في الورقة الأولى من الملف. تأكد أن الاسم في العمود الأول والمبلغ في العمود الثاني.'); return; }
+    go('/import');
+  } catch (e) {
+    console.error(e);
+    await alertBox('تعذّرت قراءة الملف', 'تأكد أن الملف بصيغة Excel (xlsx) أو CSV وأنه غير محمي بكلمة مرور.<br><small>' + esc(e && e.message) + '</small>');
+  }
+}
+function analyzeImport(rawRows, fileName) {
+  let hdr = -1, cName = 0, cAmt = 1, cStat = -1, cSet = -1, cAdd = -1;
+  for (let i = 0; i < Math.min(10, rawRows.length); i++) {
+    const r = (rawRows[i] || []).map(v => norm(v));
+    const ni = r.findIndex(v => v && v.includes('اسم'));
+    const ai = r.findIndex(v => v && (v.includes('مبلغ') || v.includes('المبلغ') || v === 'ريال' || v.includes('القيمه')));
+    if (ni >= 0 && ai >= 0) {
+      hdr = i; cName = ni; cAmt = ai;
+      cStat = r.findIndex(v => v && v.includes('حال') && !v.includes('تاريخ'));
+      cSet = r.findIndex(v => v && v.includes('تاريخ') && v.includes('تسوي'));
+      cAdd = r.findIndex(v => v && v.includes('تاريخ') && v.includes('تسجيل'));
+      break;
+    }
+  }
+  const existing = new Map(); for (const p of S.persons) { if (!existing.has(p.n)) existing.set(p.n, p); }
+  const amountsOf = new Map(); for (const c of S.contribs) { const p = pById(c.pid); if (!p) continue; const k = p.n; if (!amountsOf.has(k)) amountsOf.set(k, []); amountsOf.get(k).push(c.amount); }
+  const seen = new Map(); const out = [];
+  for (let i = hdr + 1; i < rawRows.length; i++) {
+    const r = rawRows[i] || [];
+    const name = cleanName(r[cName]); const rawAmt = r[cAmt];
+    if (!name && (rawAmt === undefined || rawAmt === '')) continue;
+    if (hdr < 0 && i === 0 && !(parseAmount(rawAmt) > 0)) continue; // سطر عناوين غير معروف
+    const amount = parseAmount(rawAmt);
+    const sv = cStat >= 0 ? norm(r[cStat]) : '';
+    const settled = !!sv && !sv.includes('انتظار') && !sv.includes('معلق') && /(تمت|^تم|مسدد|سدد|تسويه|نعم|مدفوع)/.test(sv);
+    const row = { line: i + 1, name, amount, settled, settledAt: settled ? (cSet >= 0 ? excelDate(r[cSet]) : null) || Date.now() : null,
+      addedAt: (cAdd >= 0 ? excelDate(r[cAdd]) : null), level: 'ok', issue: '', checked: true };
+    const n = norm(name);
+    if (!n) { row.level = 'err'; row.issue = 'الاسم ناقص'; row.checked = false; }
+    else if (!(amount > 0)) { row.level = 'err'; row.issue = 'المبلغ ناقص أو غير صحيح' + (rawAmt !== undefined && rawAmt !== '' ? ` («${String(rawAmt)}»)` : ''); row.checked = false; }
+    else {
+      const prev = seen.get(n);
+      if (prev && prev.some(x => x.amount === amount)) { row.level = 'warn'; row.issue = `مكرر في الملف بنفس الاسم والمبلغ (السطر ${prev.find(x => x.amount === amount).line}) — لن يُستورد إلا إذا حددته`; row.checked = false; }
+      else if (existing.has(n) && (amountsOf.get(n) || []).includes(amount)) { row.level = 'warn'; row.issue = 'موجود مسبقاً في التطبيق بنفس الاسم والمبلغ — لن يُستورد إلا إذا حددته'; row.checked = false; }
+      else if (existing.has(n)) { row.level = 'info'; row.issue = 'الاسم موجود في التطبيق — سيُضاف المبلغ كمساهمة جديدة له'; }
+      else if (prev) { row.level = 'info'; row.issue = `الاسم مكرر في الملف بمبلغ مختلف (السطر ${prev[0].line}) — سيُضاف كمساهمة ثانية لنفس الشخص`; }
+      if (!prev) seen.set(n, []); seen.get(n).push(row);
+    }
+    out.push(row);
+  }
+  return { fileName, rows: out, onlyIssues: false };
+}
+function renderImport() {
+  if (!importData) { go('/data'); return; }
+  const rows = importData.rows;
+  const sel = rows.filter(r => r.checked);
+  const nErr = rows.filter(r => r.level === 'err').length, nWarn = rows.filter(r => r.level === 'warn').length;
+  const nNote = rows.filter(r => r.level !== 'ok').length;
+  const newNames = new Set(sel.map(r => norm(r.name)).filter(n => !S.persons.some(p => p.n === n)));
+  const shown = importData.onlyIssues ? rows.filter(r => r.level !== 'ok') : rows;
+  app.innerHTML = shell(`
+    <h2 class="sec" style="margin-top:4px">معاينة الاستيراد</h2>
+    <div style="font-size:.85rem;color:var(--muted)">الملف: ${esc(importData.fileName)}</div>
+    <div class="isum">
+      <div class="tile"><div class="k">صفوف في الملف</div><div class="v">${fmt(rows.length)}</div></div>
+      <div class="tile g"><div class="k">محددة للاستيراد</div><div class="v">${fmt(sel.length)}</div><div class="u">${fmt(sel.reduce((a, r) => a + r.amount, 0))} ريال</div></div>
+      <div class="tile o"><div class="k">مكررة تحتاج مراجعة</div><div class="v">${fmt(nWarn)}</div></div>
+      <div class="tile ${nErr ? 'o' : ''}"><div class="k">بيانات ناقصة</div><div class="v">${fmt(nErr)}</div></div>
+    </div>
+    <div class="banner">✅ الاستيراد يضيف فقط ولا يحذف أو يستبدل أي بيانات موجودة. سيُضاف <b>${fmt(newNames.size)}</b> شخص جديد و<b>${fmt(sel.length)}</b> مساهمة.</div>
+    ${nNote ? `<button class="btn" style="margin-bottom:12px" onclick="importData.onlyIssues=!importData.onlyIssues;renderImport()">${importData.onlyIssues ? 'عرض كل الصفوف' : 'عرض الصفوف التي عليها ملاحظات فقط (' + nNote + ')'}</button>` : ''}
+    <div id="irows">${shown.map(r => {
+      const i = rows.indexOf(r);
+      return `<label class="irow ${r.level === 'ok' ? '' : r.level}"><input type="checkbox" data-i="${i}" ${r.checked ? 'checked' : ''} ${r.level === 'err' ? 'disabled' : ''}>
+        <div class="ib"><div class="in">${esc(r.name) || '—'}</div><div class="im">السطر ${r.line}${r.settled ? ' · تمت التسوية' : ''}</div>${r.issue ? `<div class="iss">${esc(r.issue)}</div>` : ''}</div>
+        <div class="ia">${r.amount > 0 ? money(r.amount) : '—'}</div></label>`;
+    }).join('')}</div>
+    <div class="sticky">
+      <button class="btn big primary" onclick="commitImport()" ${sel.length ? '' : 'disabled'}>✓ اعتماد استيراد ${fmt(sel.length)} مساهمة</button>
+      <button class="btn ghost" onclick="importData=null;go('/data')">إلغاء</button>
+    </div>
+  `, '/data');
+  $$('#irows input[type=checkbox]').forEach(cb => cb.onchange = () => { rows[+cb.dataset.i].checked = cb.checked; const y = scrollY; renderImport(); scrollTo(0, y); });
+}
+async function commitImport() {
+  const sel = importData.rows.filter(r => r.checked && r.amount > 0 && norm(r.name));
+  if (!sel.length) return;
+  const ok = await confirmBox('اعتماد الاستيراد', `سيُضاف <b>${fmt(sel.length)}</b> مساهمة بمجموع <b>${money(sel.reduce((a, r) => a + r.amount, 0))}</b>.<br>لن يُحذف أي شيء من بياناتك الحالية.`, '✓ نعم، استورد', 'primary');
+  if (!ok) return;
+  await snapshot('استيراد ملف ' + importData.fileName);
+  const map = new Map(); for (const p of S.persons) if (!map.has(p.n)) map.set(p.n, p);
+  const base = Date.now(); let k = 0;
+  for (const r of sel) {
+    const n = norm(r.name); let p = map.get(n);
+    if (!p) { p = createPerson(r.name); map.set(n, p); }
+    createContrib(p.id, r.amount, { src: 'excel', addedAt: r.addedAt || base + (k++), settled: r.settled, settledAt: r.settled ? r.settledAt : null });
+  }
+  await save(); const cnt = sel.length; importData = null; lastQ = ''; go('/');
+  toast(`✓ تم استيراد ${fmt(cnt)} مساهمة`);
+}
+
+/* ---------- التشفير والنسخ الاحتياطي ---------- */
+const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+async function pinKeyMaterial(pin) { return crypto.subtle.importKey('raw', new TextEncoder().encode('nafaa|' + pin), 'PBKDF2', false, ['deriveBits', 'deriveKey']); }
+async function pinHash(pin, salt, iter) { const k = await pinKeyMaterial(pin); return b64e(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, k, 256))); }
+async function aesKey(pin, salt, iter) { const k = await pinKeyMaterial(pin); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function verifyPin(pin) { const sec = await DB.get('sec'); if (!sec) return false; return (await pinHash(pin, b64d(sec.salt), sec.iter)) === sec.hash; }
+async function setPin(pin) { const salt = rand(16); await DB.set('sec', { salt: b64e(salt), iter: KDF_ITER, hash: await pinHash(pin, salt, KDF_ITER) }); }
+async function makeBackup() {
+  try {
+    const salt = rand(16), iv = rand(12);
+    const key = await aesKey(PIN, salt, KDF_ITER);
+    const plain = new TextEncoder().encode(JSON.stringify({ app: 'sijil-alnafaa', v: 1, at: Date.now(), state: S }));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+    const file = { app: 'sijil-alnafaa', kind: 'backup', v: 1, at: Date.now(), owner: OWNER, kdf: { alg: 'PBKDF2-SHA256', iter: KDF_ITER, salt: b64e(salt) }, iv: b64e(iv), data: b64e(ct) };
+    const blob = new Blob([JSON.stringify(file)], { type: 'application/json' });
+    const r = await saveFile(blob, `نسخة-احتياطية-سجل-النفعه-${isoDate(Date.now())}.json`);
+    if (r === 'cancel') return;
+    S.meta.lastBackup = Date.now(); await DB.set('state', S);
+    toast('✓ تم حفظ النسخة الاحتياطية'); if (location.hash.startsWith('#/data') || location.hash === '' || location.hash === '#/') route();
+  } catch (e) { console.error(e); await alertBox('تعذّر حفظ النسخة', esc(e && e.message)); }
+}
+async function decryptBackup(file, pin) {
+  const key = await aesKey(pin, b64d(file.kdf.salt), file.kdf.iter);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(file.iv) }, key, b64d(file.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function askPinModal(title, msg) {
+  return new Promise(res => {
+    openModal(`<h3>${title}</h3><div class="mmsg" style="font-size:1rem">${msg}</div>
+      <div class="field"><input id="pp" type="password" inputmode="numeric" maxlength="${PIN_LEN}" autocomplete="off" style="text-align:center;letter-spacing:12px;font-size:1.6rem" autofocus></div>
+      <div class="ferr" id="perr"></div>
+      <div class="mact"><button class="btn big primary" id="pok">متابعة</button><button class="btn big ghost" id="pcl">إلغاء</button></div>`,
+      (m, close) => {
+        const ok = () => { const v = toLatinDigits($('#pp', m).value).replace(/\D/g, ''); if (v.length !== PIN_LEN) { $('#perr', m).textContent = `الرمز ${PIN_LEN} أرقام`; return; } close(); res(v); };
+        $('#pok', m).onclick = ok; $('#pcl', m).onclick = () => { close(); res(null); };
+        $('#pp', m).addEventListener('keydown', e => { if (e.key === 'Enter') ok(); });
+      }, () => res(null));
+  });
+}
+async function pickRestore() {
+  const f = await pickFile('.json,application/json');
+  if (f) await restoreFromFile(f);
+}
+async function restoreFromFile(f) {
+  let file;
+  try { file = JSON.parse(await f.text()); } catch (e) { file = null; }
+  if (!file || file.app !== 'sijil-alnafaa' || file.kind !== 'backup') { await alertBox('ملف غير صحيح', 'هذا الملف ليس نسخة احتياطية من «سجل النفعه».'); return; }
+  let data = null;
+  try { data = await decryptBackup(file, PIN); } catch (e) { }
+  while (!data) {
+    const pin = await askPinModal('رمز النسخة الاحتياطية', 'هذه النسخة محفوظة برمز دخول مختلف. أدخل رمز الدخول الذي كان مستخدماً عند حفظها:');
+    if (!pin) return;
+    try { data = await decryptBackup(file, pin); } catch (e) { await alertBox('رمز غير صحيح', 'لم يتمكن التطبيق من فتح النسخة بهذا الرمز.'); }
+  }
+  const st = data.state;
+  if (!st || !Array.isArray(st.persons) || !Array.isArray(st.contribs)) { await alertBox('ملف تالف', 'محتوى النسخة غير صالح.'); return; }
+  const ok = await choiceBox('استعادة النسخة الاحتياطية',
+    `النسخة بتاريخ <b>${dGreg(data.at)}</b> وتحتوي <b>${fmt(st.persons.length)}</b> شخص و<b>${fmt(st.contribs.length)}</b> مساهمة.<br><br>
+     ⚠️ ستحل محل البيانات الحالية على هذا الجوال (${fmt(S.persons.length)} شخص و${fmt(S.contribs.length)} مساهمة).<br><small>يمكنك التراجع لاحقاً من صفحة البيانات ← «إلغاء آخر عملية».</small>`,
+    [{ label: '♻️ نعم، استبدل البيانات بالنسخة', cls: 'danger', value: true }, { label: 'إلغاء', cls: 'ghost', value: false }]);
+  if (!ok) return;
+  await snapshot('استعادة نسخة احتياطية');
+  for (const p of st.persons) p.n = norm(p.name);
+  S = st; S.meta = Object.assign({ created: Date.now(), lastBackup: 0, lastChange: 0 }, S.meta || {}); S.meta.lastBackup = Date.now();
+  await save(); go('/'); toast('✓ تمت استعادة البيانات');
+}
+async function changePin() {
+  const cur = await askPinModal('تغيير رمز الدخول', 'أدخل الرمز الحالي:'); if (!cur) return;
+  if (!(await verifyPin(cur))) { await alertBox('رمز غير صحيح', 'الرمز الحالي غير صحيح.'); return; }
+  const n1 = await askPinModal('الرمز الجديد', `أدخل رمزاً جديداً من ${PIN_LEN} أرقام:`); if (!n1) return;
+  const n2 = await askPinModal('تأكيد الرمز الجديد', 'أعد إدخال الرمز الجديد:'); if (!n2) return;
+  if (n1 !== n2) { await alertBox('غير متطابق', 'الرمزان غير متطابقين. لم يتغير شيء.'); return; }
+  await setPin(n1); PIN = n1; toast('✓ تم تغيير الرمز');
+  await alertBox('تم تغيير الرمز', 'يُنصح بحفظ نسخة احتياطية جديدة الآن، لأن النسخ السابقة تُفتح بالرمز القديم.');
+}
+
+/* ---------------- شاشة الدخول ---------------- */
+const ORN = `<svg class="orn" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#D9B66A" stroke-width="2.5"><rect x="27" y="27" width="66" height="66" rx="3"/><rect x="27" y="27" width="66" height="66" rx="3" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="26"/></g><g fill="#D9B66A"><circle cx="60" cy="6" r="3"/><circle cx="60" cy="114" r="3"/><circle cx="6" cy="60" r="3"/><circle cx="114" cy="60" r="3"/></g><path d="M44 70c0-11 7-19 16-19s16 8 16 19" fill="none" stroke="#F3DFAF" stroke-width="3" stroke-linecap="round"/><path d="M60 42v-6M48 47l-4-4M72 47l4-4" stroke="#F3DFAF" stroke-width="3" stroke-linecap="round"/><path d="M40 74h40" stroke="#F3DFAF" stroke-width="3" stroke-linecap="round"/></svg>`;
+async function renderLock() {
+  const sec = await DB.get('sec');
+  const setup = !sec;
+  let entered = '', first = null, busy = false;
+  app.innerHTML = `<div class="lock">
+    ${ORN}
+    <h1 class="ltitle">سجل النفعه</h1>
+    <div class="lsub">الدفتر الإلكتروني</div>
+    <div class="lown"><div class="a">ملكية</div><div class="b">${OWNER}</div></div>
+    <div class="lcard" id="lcard">
+      <div class="lmsg" id="lmsg">${setup ? `مرحباً بك — أنشئ رمز دخول من ${PIN_LEN} أرقام` : 'أدخل رمز الدخول'}</div>
+      <div class="dots" id="dots">${'<i></i>'.repeat(PIN_LEN)}</div>
+      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button class="key" data-k="${d}">${d}</button>`).join('')}
+        <button class="key fn" data-k="forgot" ${setup ? 'style="visibility:hidden"' : ''}>نسيت الرمز؟</button><button class="key" data-k="0">0</button><button class="key fn" data-k="del" aria-label="حذف" style="font-size:1.5rem">⌫</button></div>
+    </div>
+    <div class="lfoot">جميع الحقوق محفوظة – ${OWNER}</div></div>`;
+  const msg = $('#lmsg'), dots = $$('#dots i');
+  const paint = () => dots.forEach((d, i) => d.classList.toggle('f', i < entered.length));
+  const bad = t => { msg.textContent = t; msg.classList.add('bad'); const c = $('#lcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); entered = ''; paint(); };
+  const lockedFor = () => Math.max(0, (+localStorage.getItem('nafaa_lock_until') || 0) - Date.now());
+  const submit = async () => {
+    busy = true;
+    if (setup) {
+      if (!first) { first = entered; entered = ''; paint(); msg.classList.remove('bad'); msg.textContent = 'أعد إدخال الرمز للتأكيد'; busy = false; return; }
+      if (entered !== first) { first = null; bad('الرمزان غير متطابقين — أنشئ الرمز من جديد'); busy = false; return; }
+      msg.innerHTML = '<span class="spin"></span>'; await setPin(entered); PIN = entered;
+      S = (await DB.get('state')) || newState(); await DB.set('state', S); await askPersist();
+      busy = false; location.hash = '#/'; route(); return;
+    }
+    const w = lockedFor(); if (w) { bad(`محاولات كثيرة — انتظر ${Math.ceil(w / 1000)} ثانية`); busy = false; return; }
+    msg.classList.remove('bad'); msg.innerHTML = '<span class="spin"></span>';
+    if (await verifyPin(entered)) {
+      localStorage.removeItem('nafaa_fails'); PIN = entered;
+      S = (await DB.get('state')) || newState();
+      for (const p of S.persons) if (!p.n) p.n = norm(p.name);
+      askPersist(); busy = false; route(); return;
+    }
+    const fails = (+localStorage.getItem('nafaa_fails') || 0) + 1; localStorage.setItem('nafaa_fails', fails);
+    if (fails >= 5) { localStorage.setItem('nafaa_lock_until', Date.now() + 30000); localStorage.setItem('nafaa_fails', 0); bad('رمز غير صحيح — انتظر 30 ثانية'); }
+    else bad('رمز غير صحيح، حاول مرة أخرى');
+    busy = false;
+  };
+  const press = k => {
+    if (busy) return;
+    if (k === 'del') { entered = entered.slice(0, -1); paint(); return; }
+    if (k === 'forgot') { forgotPin(); return; }
+    if (entered.length >= PIN_LEN) return;
+    entered += k; paint(); if (entered.length === PIN_LEN) setTimeout(submit, 120);
+  };
+  $$('.pad .key').forEach(b => b.onclick = () => press(b.dataset.k));
+  document.onkeydown = e => { if (PIN) return; if (/^[0-9٠-٩]$/.test(e.key)) press(toLatinDigits(e.key)); else if (e.key === 'Backspace') press('del'); };
+}
+async function forgotPin() {
+  const ch = await choiceBox('نسيت رمز الدخول؟', `لحماية بياناتك لا يمكن تجاوز الرمز.<br>الحل الوحيد: <b>مسح بيانات التطبيق من هذا الجوال</b> ثم إنشاء رمز جديد، وبعدها استيراد آخر ملف Excel صدّرته (أو استعادة نسخة احتياطية إذا تذكرت رمزها).`,
+    [{ label: 'مسح البيانات والبدء من جديد', cls: 'danger', value: 'wipe' }, { label: 'إلغاء — سأحاول تذكر الرمز', cls: 'ghost', value: null }]);
+  if (ch !== 'wipe') return;
+  const sure = await new Promise(res => openModal(`<h3>تأكيد المسح النهائي</h3><div class="mmsg" style="font-size:1rem">سيُحذف كل ما في التطبيق على هذا الجوال ولا يمكن التراجع. للتأكيد اكتب كلمة <b>مسح</b>:</div>
+      <div class="field"><input id="wz" autocomplete="off" autofocus></div>
+      <div class="mact"><button class="btn big danger" id="wok">مسح نهائي</button><button class="btn big ghost" id="wcl">إلغاء</button></div>`,
+    (m, close) => { $('#wok', m).onclick = () => { const v = $('#wz', m).value.trim() === 'مسح'; close(); res(v); }; $('#wcl', m).onclick = () => { close(); res(false); }; }, () => res(false)));
+  if (!sure) return;
+  await DB.clear(); localStorage.removeItem('nafaa_fails'); localStorage.removeItem('nafaa_lock_until');
+  PIN = null; S = null; renderLock();
+}
+function lockNow() { PIN = null; S = null; importData = null; lastQ = ''; $$('.mwrap,.toast').forEach(m => m.remove()); document.body.classList.remove('mopen'); renderLock(); }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (PIN && hiddenAt && Date.now() - hiddenAt > AUTOLOCK_MS) lockNow();
+});
+
+/* ---------------- التشغيل ---------------- */
+(async function boot() {
+  try {
+    if (!window.indexedDB || !window.crypto || !crypto.subtle) throw new Error('unsupported');
+    await DB.open();
+    renderLock();
+  } catch (e) {
+    app.innerHTML = `<div class="lock"><h1 class="ltitle">سجل النفعه</h1><div class="lcard"><div class="lmsg bad">هذا المتصفح لا يدعم الحفظ الآمن. افتح التطبيق من Safari أو Chrome عبر الرابط الآمن (https).</div></div></div>`;
+  }
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+// للاختبار فقط
+window.NAFAA = { get S() { return S; }, readXlsx, handleImportFile, restoreFromFile, analyzeImport, xlsxBlob, norm };
+</script>
+</body>
+</html>
