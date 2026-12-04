@@ -922,6 +922,7 @@ function analyzeImport(rawRows, fileName) {
     const name = cleanName(r[cName]); const rawAmt = r[cAmt];
     if (!name && (rawAmt === undefined || rawAmt === '')) continue;
     if (hdr < 0 && i === 0 && !(parseAmount(rawAmt) > 0)) continue; // سطر عناوين غير معروف
+    if (/^(ال)?(اجمالي|مجموع)( (العام|الكلي))?$/.test(norm(name))) continue; // سطر مجموع وليس شخصاً
     const amount = parseAmount(rawAmt);
     const sv = cStat >= 0 ? norm(r[cStat]) : '';
     const settled = !!sv && !sv.includes('انتظار') && !sv.includes('معلق') && /(تمت|^تم|مسدد|سدد|تسويه|نعم|مدفوع)/.test(sv);
