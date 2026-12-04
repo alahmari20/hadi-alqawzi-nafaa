@@ -1,5 +1,5 @@
 /* سجل النفعه — يعمل بدون إنترنت. لا يخزّن أي بيانات شخصية؛ فقط ملفات التطبيق. */
-const CACHE = 'nafaa-app-v1.0.0';
+const CACHE = 'nafaa-app-v1.1.0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

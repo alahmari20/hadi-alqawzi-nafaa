@@ -1066,7 +1066,7 @@ async function changePin() {
   const n1 = await askPinModal('الرمز الجديد', `أدخل رمزاً جديداً من ${PIN_LEN} أرقام:`); if (!n1) return;
   const n2 = await askPinModal('تأكيد الرمز الجديد', 'أعد إدخال الرمز الجديد:'); if (!n2) return;
   if (n1 !== n2) { await alertBox('غير متطابق', 'الرمزان غير متطابقين. لم يتغير شيء.'); return; }
-  await setPin(n1); PIN = n1; toast('✓ تم تغيير الرمز');
+  await setPin(n1); PIN = n1; await DB.set('auto', n1); toast('✓ تم تغيير الرمز');
   await alertBox('تم تغيير الرمز', 'يُنصح بحفظ نسخة احتياطية جديدة الآن، لأن النسخ السابقة تُفتح بالرمز القديم.');
 }
 
@@ -1097,14 +1097,14 @@ async function renderLock() {
     if (setup) {
       if (!first) { first = entered; entered = ''; paint(); msg.classList.remove('bad'); msg.textContent = 'أعد إدخال الرمز للتأكيد'; busy = false; return; }
       if (entered !== first) { first = null; bad('الرمزان غير متطابقين — أنشئ الرمز من جديد'); busy = false; return; }
-      msg.innerHTML = '<span class="spin"></span>'; await setPin(entered); PIN = entered;
+      msg.innerHTML = '<span class="spin"></span>'; await setPin(entered); PIN = entered; await DB.set('auto', entered);
       S = (await DB.get('state')) || newState(); await DB.set('state', S); await askPersist();
       busy = false; location.hash = '#/'; route(); return;
     }
     const w = lockedFor(); if (w) { bad(`محاولات كثيرة — انتظر ${Math.ceil(w / 1000)} ثانية`); busy = false; return; }
     msg.classList.remove('bad'); msg.innerHTML = '<span class="spin"></span>';
     if (await verifyPin(entered)) {
-      localStorage.removeItem('nafaa_fails'); PIN = entered;
+      localStorage.removeItem('nafaa_fails'); PIN = entered; await DB.set('auto', entered);
       S = (await DB.get('state')) || newState();
       for (const p of S.persons) if (!p.n) p.n = norm(p.name);
       askPersist(); busy = false; route(); return;
@@ -1136,10 +1136,9 @@ async function forgotPin() {
   await DB.clear(); localStorage.removeItem('nafaa_fails'); localStorage.removeItem('nafaa_lock_until');
   PIN = null; S = null; renderLock();
 }
-function lockNow() { PIN = null; S = null; importData = null; lastQ = ''; $$('.mwrap,.toast').forEach(m => m.remove()); document.body.classList.remove('mopen'); renderLock(); }
+function lockNow() { DB.set('auto', null); PIN = null; S = null; importData = null; lastQ = ''; $$('.mwrap,.toast').forEach(m => m.remove()); document.body.classList.remove('mopen'); renderLock(); }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
-  else if (PIN && hiddenAt && Date.now() - hiddenAt > AUTOLOCK_MS) lockNow();
 });
 
 /* ---------------- التشغيل ---------------- */
@@ -1147,7 +1146,13 @@ document.addEventListener('visibilitychange', () => {
   try {
     if (!window.indexedDB || !window.crypto || !crypto.subtle) throw new Error('unsupported');
     await DB.open();
-    renderLock();
+    // يُطلب الرمز مرة واحدة فقط على هذا الجوال، ثم يُفتح التطبيق مباشرة (إلا بعد الضغط على «قفل»)
+    const auto = await DB.get('auto');
+    if (auto && (await DB.get('sec')) && await verifyPin(auto)) {
+      PIN = auto; S = (await DB.get('state')) || newState();
+      for (const p of S.persons) if (!p.n) p.n = norm(p.name);
+      askPersist(); route();
+    } else renderLock();
   } catch (e) {
     app.innerHTML = `<div class="lock"><h1 class="ltitle">سجل النفعه</h1><div class="lcard"><div class="lmsg bad">هذا المتصفح لا يدعم الحفظ الآمن. افتح التطبيق من Safari أو Chrome عبر الرابط الآمن (https).</div></div></div>`;
   }
